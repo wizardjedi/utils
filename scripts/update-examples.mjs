@@ -6,6 +6,33 @@ import { join, resolve } from "node:path";
 const root = resolve(process.argv[2] ?? "../js-smpp");
 const fixturesDir = join(root, "test", "fixtures");
 
+// Most used commands first, in this order; everything else follows alphabetically.
+// BIND_* requests come before their responses, and transceiver before transmitter before receiver.
+const COMMAND_ORDER = [
+    "SUBMIT_SM",
+    "SUBMIT_SM_RESP",
+    "DELIVER_SM",
+    "DELIVER_SM_RESP",
+    "BIND_TRANSCEIVER",
+    "BIND_TRANSMITTER",
+    "BIND_RECEIVER",
+    "BIND_TRANSCEIVER_RESP",
+    "BIND_TRANSMITTER_RESP",
+    "BIND_RECEIVER_RESP",
+    "ENQUIRE_LINK",
+    "ENQUIRE_LINK_RESP",
+    "QUERY_SM",
+    "QUERY_SM_RESP",
+    "DATA_SM",
+    "DATA_SM_RESP",
+];
+
+const rank = (command) => {
+    const index = COMMAND_ORDER.indexOf(command);
+
+    return index === -1 ? COMMAND_ORDER.length : index;
+};
+
 const groups = [];
 
 for (const file of readdirSync(fixturesDir).filter((f) => f.endsWith(".json")).sort()) {
@@ -25,6 +52,8 @@ for (const file of readdirSync(fixturesDir).filter((f) => f.endsWith(".json")).s
         })),
     });
 }
+
+groups.sort((a, b) => rank(a.command) - rank(b.command) || a.command.localeCompare(b.command));
 
 writeFileSync(new URL("../src/examples.json", import.meta.url), JSON.stringify(groups, null, 1) + "\n");
 

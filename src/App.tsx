@@ -28,7 +28,6 @@ const App = () => (
                     </div>
                 </main>
             </div>
-            <footer className="app-footer">Footer goes here</footer>
         </div>
     </Router>
 );
