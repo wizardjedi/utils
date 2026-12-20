@@ -1,0 +1,1202 @@
+[
+ {
+  "command": "ALERT_NOTIFICATION",
+  "items": [
+   {
+    "name": "typical",
+    "description": "no TLVs",
+    "hex": "0000002600000102000000000000005a0101373930303132333435363700000065736d653100"
+   },
+   {
+    "name": "availability",
+    "description": "ms_availability_status TLV and a 64 character esme_addr",
+    "hex": "0000006600000102000000000000005b0101373930303132333435363700000065656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565656565000422000100"
+   }
+  ]
+ },
+ {
+  "command": "BIND_RECEIVER",
+  "items": [
+   {
+    "name": "minimal",
+    "description": "every C-Octet String is empty (a lone NUL), all numbers are zero",
+    "hex": "0000001700000001000000000000000100000000000000"
+   },
+   {
+    "name": "typical",
+    "description": "regular bind request with an address range",
+    "hex": "00000036000000010000000000000002736d7070636c69656e74310073656372657400534d5050003401015e37395b302d395d2b2400"
+   },
+   {
+    "name": "max-length-strings",
+    "description": "every C-Octet String is at its maximum length (size - 1 characters + NUL)",
+    "hex": "0000006200000001000000007fffffff737373737373737373737373737373007070707070707070007474747474747474747474740033050e6161616161616161616161616161616161616161616161616161616161616161616161616161616100"
+   },
+   {
+    "name": "system-id-one-too-long",
+    "description": "system_id has 16 characters, the maximum is 15 (16 octets with the NUL)",
+    "hex": "0000002900000001000000000000006e73737373737373737373737373737373007077000034000000"
+   }
+  ]
+ },
+ {
+  "command": "BIND_RECEIVER_RESP",
+  "items": [
+   {
+    "name": "typical",
+    "description": "successful response without optional parameters",
+    "hex": "00000015800000010000000000000002534d534300"
+   },
+   {
+    "name": "sc-interface-version",
+    "description": "successful response with the sc_interface_version TLV (0x0210)",
+    "hex": "0000001a800000010000000000000003534d5343000210000134"
+   },
+   {
+    "name": "max-length-system-id",
+    "description": "system_id at its maximum length",
+    "hex": "0000002080000001000000000000000478787878787878787878787878787800"
+   },
+   {
+    "name": "error-no-body",
+    "description": "failed bind: the response has no body at all, only the 16 byte header",
+    "hex": "00000010800000010000000d00000005"
+   },
+   {
+    "name": "error-invalid-password",
+    "description": "another error status, header only",
+    "hex": "00000010800000010000000e00000006"
+   }
+  ]
+ },
+ {
+  "command": "BIND_TRANSCEIVER",
+  "items": [
+   {
+    "name": "minimal",
+    "description": "every C-Octet String is empty (a lone NUL), all numbers are zero",
+    "hex": "0000001700000009000000000000000100000000000000"
+   },
+   {
+    "name": "typical",
+    "description": "regular bind request with an address range",
+    "hex": "00000036000000090000000000000002736d7070636c69656e74310073656372657400534d5050003401015e37395b302d395d2b2400"
+   },
+   {
+    "name": "max-length-strings",
+    "description": "every C-Octet String is at its maximum length (size - 1 characters + NUL)",
+    "hex": "0000006200000009000000007fffffff737373737373737373737373737373007070707070707070007474747474747474747474740033050e6161616161616161616161616161616161616161616161616161616161616161616161616161616100"
+   }
+  ]
+ },
+ {
+  "command": "BIND_TRANSCEIVER_RESP",
+  "items": [
+   {
+    "name": "typical",
+    "description": "successful response without optional parameters",
+    "hex": "00000015800000090000000000000002534d534300"
+   },
+   {
+    "name": "sc-interface-version",
+    "description": "successful response with the sc_interface_version TLV (0x0210)",
+    "hex": "0000001a800000090000000000000003534d5343000210000134"
+   },
+   {
+    "name": "max-length-system-id",
+    "description": "system_id at its maximum length",
+    "hex": "0000002080000009000000000000000478787878787878787878787878787800"
+   },
+   {
+    "name": "error-no-body",
+    "description": "failed bind: the response has no body at all, only the 16 byte header",
+    "hex": "00000010800000090000000d00000005"
+   },
+   {
+    "name": "error-invalid-password",
+    "description": "another error status, header only",
+    "hex": "00000010800000090000000e00000006"
+   }
+  ]
+ },
+ {
+  "command": "BIND_TRANSMITTER",
+  "items": [
+   {
+    "name": "minimal",
+    "description": "every C-Octet String is empty (a lone NUL), all numbers are zero",
+    "hex": "0000001700000002000000000000000100000000000000"
+   },
+   {
+    "name": "typical",
+    "description": "regular bind request with an address range",
+    "hex": "00000036000000020000000000000002736d7070636c69656e74310073656372657400534d5050003401015e37395b302d395d2b2400"
+   },
+   {
+    "name": "max-length-strings",
+    "description": "every C-Octet String is at its maximum length (size - 1 characters + NUL)",
+    "hex": "0000006200000002000000007fffffff737373737373737373737373737373007070707070707070007474747474747474747474740033050e6161616161616161616161616161616161616161616161616161616161616161616161616161616100"
+   },
+   {
+    "name": "bind_transmitter-ends-after-password",
+    "description": "the body stops after the password",
+    "hex": "00000016000000020000000000000066696400707700"
+   },
+   {
+    "name": "system-id-very-long",
+    "description": "system_id has 40 characters",
+    "hex": "0000004100000002000000000000006f73737373737373737373737373737373737373737373737373737373737373737373737373737373007077000034000000"
+   }
+  ]
+ },
+ {
+  "command": "BIND_TRANSMITTER_RESP",
+  "items": [
+   {
+    "name": "typical",
+    "description": "successful response without optional parameters",
+    "hex": "00000015800000020000000000000002534d534300"
+   },
+   {
+    "name": "sc-interface-version",
+    "description": "successful response with the sc_interface_version TLV (0x0210)",
+    "hex": "0000001a800000020000000000000003534d5343000210000134"
+   },
+   {
+    "name": "max-length-system-id",
+    "description": "system_id at its maximum length",
+    "hex": "0000002080000002000000000000000478787878787878787878787878787800"
+   },
+   {
+    "name": "error-no-body",
+    "description": "failed bind: the response has no body at all, only the 16 byte header",
+    "hex": "00000010800000020000000d00000005"
+   },
+   {
+    "name": "error-invalid-password",
+    "description": "another error status, header only",
+    "hex": "00000010800000020000000e00000006"
+   }
+  ]
+ },
+ {
+  "command": "CANCEL_SM",
+  "items": [
+   {
+    "name": "by-message-id",
+    "description": "cancel one message (destination address is empty)",
+    "hex": "0000002d00000008000000000000004a0030313233343536373839000101373930303132333435363700000000"
+   },
+   {
+    "name": "by-addresses",
+    "description": "cancel all messages between two addresses (message_id is empty)",
+    "hex": "0000003100000008000000000000004b434d54000001013739303031323334353637000101373930303736353433323100"
+   }
+  ]
+ },
+ {
+  "command": "CANCEL_SM_RESP",
+  "items": [
+   {
+    "name": "ok",
+    "description": "response has no body",
+    "hex": "0000001080000008000000000000004c"
+   },
+   {
+    "name": "error",
+    "description": "failure, no body",
+    "hex": "0000001080000008000000110000004d"
+   }
+  ]
+ },
+ {
+  "command": "DATA_SM",
+  "items": [
+   {
+    "name": "minimal",
+    "description": "no TLVs at all",
+    "hex": "0000001a00000103000000000000005000000000000000000000"
+   },
+   {
+    "name": "message-payload",
+    "description": "text carried in message_payload",
+    "hex": "0000004000000103000000000000005100010137393030313233343536370001013739303037363534333231000000000424000c646174615f736d20626f6479"
+   },
+   {
+    "name": "max-length-addresses",
+    "description": "data_sm addresses may be 65 bytes long (unlike submit_sm)",
+    "hex": "0000009f0000010300000000000000520001017373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737300010164646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464000000000424000178"
+   },
+   {
+    "name": "tlvs",
+    "description": "UCS2 payload with several optional parameters",
+    "hex": "0000005b0000010300000000000000530001013739303031323334353637000101373930303736353433323100000008020c00020009020e000102020f00010104260001010424000c041f04400438043204350442020400020005"
+   },
+   {
+    "name": "data_sm-tlv-length-exceeds-pdu",
+    "description": "the TLV announces 2 bytes of value, the PDU only has 1",
+    "hex": "0000003500000103000000000000006900010137393030313233343536370001013739303037363534333231000000000204000200"
+   },
+   {
+    "name": "data_sm-tlv-header-truncated",
+    "description": "only 3 bytes of the 4 byte TLV header are present",
+    "hex": "0000003300000103000000000000006a0001013739303031323334353637000101373930303736353433323100000000020400"
+   },
+   {
+    "name": "source-addr-too-long",
+    "description": "source_addr has 65 characters, the maximum is 64 (the data_sm limit)",
+    "hex": "0000006c0000010300000000000000730001017373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373000101373930303736353433323100000000020400020001"
+   },
+   {
+    "name": "tlv-integer-sizes",
+    "description": "integer TLVs of 4, 2 and 1 octets, and the asymmetric telematics ids (source: 1 octet, dest: 2)",
+    "hex": "0000004e0000010300000000000000780001013739303031323334353637000101373930303736353433323100000000020e000107001700040036ee8002040002beef0010000105000800020102"
+   },
+   {
+    "name": "tlv-c-octet-string-without-nul",
+    "description": "receipted_message_id whose value has no terminating NUL is still read as a string",
+    "hex": "0000003a00000103000000000000007e0001013739303031323334353637000101373930303736353433323100000000001e00066d73672d3432"
+   },
+   {
+    "name": "tlv-opaque-values",
+    "description": "octet string TLVs are returned as bytes",
+    "hex": "0000004800000103000000000000007a000101373930303132333435363700010137393030373635343332310000000004240003000102038100060100003535350423000303000b"
+   },
+   {
+    "name": "tlv-u16-with-one-octet",
+    "description": "user_message_reference carries 1 octet instead of 2",
+    "hex": "0000003500000103000000000000007b00010137393030313233343536370001013739303037363534333231000000000204000101"
+   },
+   {
+    "name": "tlv-u32-with-two-octets",
+    "description": "qos_time_to_live carries 2 octets instead of 4",
+    "hex": "0000003600000103000000000000007c0001013739303031323334353637000101373930303736353433323100000000001700020010"
+   },
+   {
+    "name": "tlv-u8-empty",
+    "description": "payload_type has a zero length value, followed by a correct TLV",
+    "hex": "0000003e00000103000000000000007d00010137393030313233343536370001013739303037363534333231000000000424000178001900000205000109"
+   }
+  ]
+ },
+ {
+  "command": "DATA_SM_RESP",
+  "items": [
+   {
+    "name": "ok",
+    "description": "message id only",
+    "hex": "0000001b8000010300000000000000543031323334353637383900"
+   },
+   {
+    "name": "with-tlvs",
+    "description": "optional delivery_failure_reason",
+    "hex": "000000278000010300000000000000556964000425000103001d000b657874726120696e666f00"
+   },
+   {
+    "name": "error",
+    "description": "failed, empty message id",
+    "hex": "0000001180000103000000450000005600"
+   },
+   {
+    "name": "tlv-c-octet-string",
+    "description": "additional_status_info_text with its terminating NUL",
+    "hex": "000000248000010300000000000000796d00001d000e6e6f207375636820726f75746500"
+   }
+  ]
+ },
+ {
+  "command": "DELIVER_SM",
+  "items": [
+   {
+    "name": "minimal",
+    "description": "empty addresses and empty short_message (sm_length = 0)",
+    "hex": "000000210000000500000000000000010000000000000000000000000000000000"
+   },
+   {
+    "name": "gsm-text",
+    "description": "plain GSM text, delivery receipt requested",
+    "hex": "0000004300000005000000000000000200010137393030313233343536370001013739303037363534333231000000000000010000000c48656c6c6f2c20776f726c64"
+   },
+   {
+    "name": "max-length-strings",
+    "description": "source/destination addresses at their maximum length",
+    "hex": "0000004d000000050000000000000003434d5400010173737373737373737373737373737373737373730001016464646464646464646464646464646464646464000000000000000000000178"
+   },
+   {
+    "name": "ucs2",
+    "description": "UCS2 (data_coding 8) Cyrillic text",
+    "hex": "0000004d000000050000000000000004000101373930303132333435363700010137393030373635343332310000000000000000080016041f04400438043204350442002c0020043c04380440"
+   },
+   {
+    "name": "latin1-binary",
+    "description": "Latin-1 text containing a NUL and a 0xFF byte inside short_message",
+    "hex": "0000003a000000050000000000000005000101373930303132333435363700010137393030373635343332310000000000000000030003e900ff"
+   },
+   {
+    "name": "8bit-binary",
+    "description": "140 bytes of binary data, every byte value below 140 (including 0)",
+    "hex": "000000c300000005000000000000000600010137393030313233343536370001013739303037363534333231000000000000000002008c000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b"
+   },
+   {
+    "name": "max-short-message",
+    "description": "short_message of 254 bytes, the largest length the specification allows",
+    "hex": "000001350000000500000000000000070001013739303031323334353637000101373930303736353433323100000000000000000200feaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   {
+    "name": "udh-8bit-concat",
+    "description": "UDHI set, UDH with an 8-bit concatenation reference",
+    "hex": "0000004300000005000000000000000800010137393030313233343536370001013739303037363534333231004000000000000000000c0500032a0301706172742031"
+   },
+   {
+    "name": "udh-16bit-concat-ucs2",
+    "description": "UDHI set, UDH with a 16-bit concatenation reference, UCS2 body",
+    "hex": "0000004c000000050000000000000009000101373930303132333435363700010137393030373635343332310040000000000000080015060804012c02020427043004410442044c00200032"
+   },
+   {
+    "name": "gsm-extension-table",
+    "description": "GSM 03.38 escape sequences: [ ] and the euro sign",
+    "hex": "0000004200000005000000000000000a00010137393030313233343536370001013739303037363534333231000000000000000000000b546573741b3c321b3e1b65"
+   },
+   {
+    "name": "gsm-message-class",
+    "description": "data_coding 0xF0 group: GSM message class 1",
+    "hex": "0000003c00000005000000000000000b000101373930303132333435363700010137393030373635343332310000000000000000f10005666c617368"
+   },
+   {
+    "name": "priority-and-store-forward",
+    "description": "non-default priority, protocol_id, store-and-forward mode, replace flag, sm_default_msg_id",
+    "hex": "0000003800000005000000000000000c0001013739303031323334353637000101373930303736353433323100037f030000000100050170"
+   },
+   {
+    "name": "registered-delivery-flags",
+    "description": "receipt on failure + SME delivery ack + intermediate notification",
+    "hex": "0000003800000005000000000000000d00010137393030313233343536370001013739303037363534333231000000000000160000000172"
+   },
+   {
+    "name": "tlv-user-message-reference",
+    "description": "one TLV after the body: user_message_reference (2 byte integer)",
+    "hex": "0000003e00000005000000000000001e00010137393030313233343536370001013739303037363534333231000000000000000000000161020400021234"
+   },
+   {
+    "name": "tlv-sar-concat",
+    "description": "sar_* TLVs (concatenation without UDH)",
+    "hex": "0000004800000005000000000000001f00010137393030313233343536370001013739303037363534333231000000000000000000000161020c0002beef020e000103020f000102"
+   },
+   {
+    "name": "tlv-ports",
+    "description": "WAP push ports as TLVs",
+    "hex": "0000004400000005000000000000002000010137393030313233343536370001013739303037363534333231000000000000000000000161020a00020b84020b000223f0"
+   },
+   {
+    "name": "tlv-message-payload-only",
+    "description": "sm_length = 0 and the text is carried by the message_payload TLV",
+    "hex": "000000470000000500000000000000210001013739303031323334353637000101373930303736353433323100000000000000000000000424000c7061796c6f6164206f6e6c79"
+   },
+   {
+    "name": "tlv-message-payload-long",
+    "description": "message_payload longer than 255 bytes (TLV length does not fit in one byte)",
+    "hex": "00000423000000050000000000000022000101373930303132333435363700010137393030373635343332310000000000000000020000042403e8000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6"
+   },
+   {
+    "name": "tlv-several",
+    "description": "five different TLVs one after another",
+    "hex": "000000590000000500000000000000230001013739303031323334353637000101373930303736353433323100000000000000000000016102040002000102010001010019000101038100080100003132333435020d000101"
+   },
+   {
+    "name": "tlv-vendor-unknown",
+    "description": "a vendor specific TLV (tag 0x1403) and a zero-length TLV (tag 0x1400) after the body",
+    "hex": "00000043000000050000000000000024000101373930303132333435363700010137393030373635343332310000000000000000000001611403000301020314000000"
+   },
+   {
+    "name": "tlv-unknown-between-known",
+    "description": "known TLV followed by an unknown one",
+    "hex": "0000004d000000050000000000000025000101373930303132333435363700010137393030373635343332310000000000000000000001610204000200071500000b76656e646f722d64617461"
+   },
+   {
+    "name": "delivery-receipt",
+    "description": "SMSC delivery receipt: receipted_message_id and message_state TLVs",
+    "hex": "000000bc00000005000000000000002800010137393030373635343332310001013739303031323334353637000400000000000000006b69643a30313233343536373839207375623a30303120646c7672643a303031207375626d697420646174653a3139303330383030343120646f6e6520646174653a3139303330383030343220737461743a44454c49565244206572723a30303020746578743a48656c6c6f0204000212340427000102001e000b3031323334353637383900"
+   },
+   {
+    "name": "network-error-code",
+    "description": "receipt of a failed delivery",
+    "hex": "0000005700000005000000000000002900010137393030313233343536370001013739303037363534333231000400000000000000001969643a3120737461743a554e44454c4956206572723a3030310423000303000b"
+   },
+   {
+    "name": "esm-datagram-manual-ack",
+    "description": "datagram mode, manual acknowledgement",
+    "hex": "0000003a0000000500000000000000c400040e37393030313233343536370001013739303037363534333231001100000000000000000361636b"
+   },
+   {
+    "name": "receipt-dates-with-seconds",
+    "description": "dates with seconds, a hexadecimal id longer than ten characters",
+    "hex": "000000a50000000500000000000000b400010137393030313233343536370001013739303037363534333231000400000000000000006e69643a613162326333643465356636207375623a30303120646c7672643a303031207375626d697420646174653a31393033303830303431323220646f6e6520646174653a31393033303830303431333020737461743a44454c49565244206572723a30303020746578743a4869"
+   },
+   {
+    "name": "receipt-upper-case-keywords",
+    "description": "the keywords in capitals",
+    "hex": "000000990000000500000000000000b500010137393030313233343536370001013739303037363534333231000400000000000000006249443a3737205355423a30303120444c5652443a303030205355424d495420444154453a3139303330383030343120444f4e4520444154453a3139303330383030343220535441543a45585049524544204552523a30303320544558543a4c617465"
+   },
+   {
+    "name": "receipt-only-id-and-stat",
+    "description": "everything but id and stat is missing",
+    "hex": "000000480000000500000000000000b600010137393030313233343536370001013739303037363534333231000400000000000000001169643a3120737461743a52454a45435444"
+   },
+   {
+    "name": "receipt-reordered",
+    "description": "another order of the fields",
+    "hex": "0000007d0000000500000000000000b7000101373930303132333435363700010137393030373635343332310004000000000000000046737461743a414343455054442069643a3535206572723a30303020646f6e6520646174653a31393033303830303432207375626d697420646174653a31393033303830303431"
+   },
+   {
+    "name": "receipt-text-with-keywords",
+    "description": "text is the last field and may contain keywords",
+    "hex": "0000007c0000000500000000000000b800010137393030313233343536370001013739303037363534333231000400000000000000004569643a39207375623a30303120646c7672643a30303120737461743a44454c49565244206572723a30303020746578743a69643a3120737461743a46414b45207375623a39"
+   },
+   {
+    "name": "receipt-bad-values",
+    "description": "month 13 and a short date stay out of the parsed dates, a non-numeric count is null",
+    "hex": "0000008c0000000500000000000000b900010137393030313233343536370001013739303037363534333231000400000000000000005569643a39207375623a7820646c7672643a31207375626d697420646174653a3139313330383030343120646f6e6520646174653a31393032333020737461743a554e44454c4956206572723a30413120746578743a"
+   },
+   {
+    "name": "receipt-empty-text",
+    "description": "text with no characters",
+    "hex": "0000006c0000000500000000000000ba00010137393030313233343536370001013739303037363534333231000400000000000000003569643a3132333435207375623a30303120646c7672643a30303120737461743a44454c49565244206572723a30303020746578743a"
+   },
+   {
+    "name": "receipt-intermediate-notification",
+    "description": "intermediate notification has the same layout",
+    "hex": "0000006d0000000500000000000000bb00010137393030313233343536370001013739303037363534333231002000000000000000003669643a3432207375623a30303120646c7672643a30303020737461743a454e524f555445206572723a30303020746578743a57616974"
+   },
+   {
+    "name": "receipt-ucs2-text",
+    "description": "a receipt in UCS2",
+    "hex": "000000a50000000500000000000000bc00010137393030313233343536370001013739303037363534333231000400000000000008006e00690064003a00350020007300750062003a00300030003100200064006c007600720064003a00300030003100200073007400610074003a00440045004c00490056005200440020006500720072003a00300030003000200074006500780074003a041f04400438043204350442"
+   },
+   {
+    "name": "receipt-text-in-ordinary-message",
+    "description": "esm_class does not say receipt: no receipt is read",
+    "hex": "000000640000000500000000000000bd00010137393030313233343536370001013739303037363534333231000000000000000000002d69643a3120737461743a44454c4956524420746578743a74686973206973206f6e6c792061206d657373616765"
+   },
+   {
+    "name": "receipt-esm-but-plain-text",
+    "description": "esm_class says receipt, the text is not one",
+    "hex": "0000003c0000000500000000000000be00010137393030313233343536370001013739303037363534333231000400000000000000000568656c6c6f"
+   },
+   {
+    "name": "gsm7-packed-behind-udh",
+    "description": "text behind a 6 octet header starts after one fill bit",
+    "hex": "0000004f0000000500000000000000cc0001013739303031323334353637000101373930303736353433323100400000000000000000180500032a0301e061391d44bfbf416f33888e2e83e8653c1d"
+   },
+   {
+    "name": "gsm7-packed-behind-udh-16bit",
+    "description": "7 octet header: no fill bits",
+    "hex": "000000440000000500000000000000cd00010137393030313233343536370001013739303037363534333231004000000000000000000d060804012c0202f3f2f8ed2603"
+   },
+   {
+    "name": "deliver_sm-truncated-in-addresses",
+    "description": "the PDU ends in the middle of destination_addr",
+    "hex": "0000002600000005000000000000006b00010137393030313233343536370001013739303037"
+   },
+   {
+    "name": "text-ucs2-mo",
+    "description": "a mobile originated message in UCS2",
+    "hex": "0000004f0000000500000000000000a1000101373930303132333435363700010137393030373635343332310000000000000000080018041704340440043004320441044204320443043904420435"
+   },
+   {
+    "name": "udh-16bit-concat-latin1",
+    "description": "16-bit reference concatenation of a Latin-1 message",
+    "hex": "000000440000000500000000000000ac00010137393030313233343536370001013739303037363534333231004000000000000003000d060804012c02025afc72696368"
+   }
+  ]
+ },
+ {
+  "command": "DELIVER_SM_RESP",
+  "items": [
+   {
+    "name": "ok",
+    "description": "the message_id of a deliver_sm_resp is always a lone NUL",
+    "hex": "0000001180000005000000000000003700"
+   },
+   {
+    "name": "error",
+    "description": "temporary application error, body is still the NUL",
+    "hex": "0000001180000005000000640000003800"
+   }
+  ]
+ },
+ {
+  "command": "ENQUIRE_LINK",
+  "items": [
+   {
+    "name": "seq-1",
+    "description": "smallest sequence number",
+    "hex": "00000010000000150000000000000001"
+   },
+   {
+    "name": "seq-max",
+    "description": "largest sequence number allowed by the specification",
+    "hex": "0000001000000015000000007fffffff"
+   }
+  ]
+ },
+ {
+  "command": "ENQUIRE_LINK_RESP",
+  "items": [
+   {
+    "name": "ok",
+    "description": "successful response",
+    "hex": "00000010800000150000000000000007"
+   },
+   {
+    "name": "error",
+    "description": "response with an error status",
+    "hex": "00000010800000150000000800000008"
+   },
+   {
+    "name": "extension-status",
+    "description": "command_status 0x10D (ESME_RBCASTFAIL) comes from SMPP 5.0",
+    "hex": "00000010800000150000010d00000084"
+   }
+  ]
+ },
+ {
+  "command": "GENERIC_NACK",
+  "items": [
+   {
+    "name": "invalid-command-id",
+    "description": "reply to a PDU with an unknown command_id",
+    "hex": "0000001080000000000000030000000b"
+   },
+   {
+    "name": "invalid-length",
+    "description": "reply to a PDU with a bad command_length",
+    "hex": "0000001080000000000000020000000c"
+   },
+   {
+    "name": "throttled",
+    "description": "throttling error",
+    "hex": "0000001080000000000000580000000d"
+   },
+   {
+    "name": "vendor-specific-status",
+    "description": "command_status 0x403 lies in the range reserved for vendors",
+    "hex": "00000010800000000000040300000082"
+   },
+   {
+    "name": "unknown-status",
+    "description": "command_status 0x77 is not defined by the specification",
+    "hex": "00000010800000000000007700000083"
+   }
+  ]
+ },
+ {
+  "command": "OUTBIND",
+  "items": [
+   {
+    "name": "typical",
+    "description": "outbind from the SMSC",
+    "hex": "000000190000000b0000000000000009534d53430070776400"
+   },
+   {
+    "name": "empty",
+    "description": "outbind with empty strings",
+    "hex": "000000120000000b000000000000000a0000"
+   }
+  ]
+ },
+ {
+  "command": "QUERY_SM",
+  "items": [
+   {
+    "name": "typical",
+    "description": "query by message id",
+    "hex": "0000002900000003000000000000003c30313233343536373839000101373930303132333435363700"
+   },
+   {
+    "name": "minimal",
+    "description": "empty strings",
+    "hex": "0000001400000003000000000000003d00000000"
+   },
+   {
+    "name": "max-length",
+    "description": "maximum length message id and address",
+    "hex": "0000006800000003000000000000003e6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d000500616161616161616161616161616161616161616100"
+   }
+  ]
+ },
+ {
+  "command": "QUERY_SM_RESP",
+  "items": [
+   {
+    "name": "message-state-rejected",
+    "description": "message_state REJECTED",
+    "hex": "000000158000000300000000000000c53100000800"
+   },
+   {
+    "name": "delivered",
+    "description": "delivered with a final date",
+    "hex": "0000002e80000003000000000000003f30313233343536373839003139303330383030343132323030302b000200"
+   },
+   {
+    "name": "enroute",
+    "description": "final_date is NULL while the message is still on its way",
+    "hex": "0000001e8000000300000000000000403031323334353637383900000100"
+   },
+   {
+    "name": "undeliverable",
+    "description": "undeliverable with a network error code",
+    "hex": "0000002580000003000000000000004178003139303330383030343132323030302b0005fe"
+   },
+   {
+    "name": "query_sm_resp-truncated-after-message-state",
+    "description": "error_code is missing",
+    "hex": "0000001480000003000000000000006831000002"
+   },
+   {
+    "name": "final-date-too-long",
+    "description": "final_date has 17 characters, the maximum is 16",
+    "hex": "0000002680000003000000000000007231003131313131313131313131313131313131000200"
+   }
+  ]
+ },
+ {
+  "command": "REPLACE_SM",
+  "items": [
+   {
+    "name": "typical",
+    "description": "replace a stored message",
+    "hex": "00000046000000070000000000000046303132333435363738390001013739303031323334353637000030303030303130323033303430303052000100086e65772074657874"
+   },
+   {
+    "name": "minimal",
+    "description": "empty strings, empty short_message",
+    "hex": "00000019000000070000000000000047000000000000000000"
+   },
+   {
+    "name": "time-relative-large",
+    "description": "a relative time is a period, its units are not limited to calendar ranges",
+    "hex": "0000002e00000007000000000000008f310001013739303000003031393932333539353935393030305200000000"
+   },
+   {
+    "name": "text-without-data-coding",
+    "description": "replace_sm has neither data_coding nor esm_class: the default alphabet is assumed",
+    "hex": "000000320000000700000000000000a231000101373930300000000000146e6f20646174615f636f64696e67206669656c64"
+   }
+  ]
+ },
+ {
+  "command": "REPLACE_SM_RESP",
+  "items": [
+   {
+    "name": "ok",
+    "description": "response has no body",
+    "hex": "00000010800000070000000000000048"
+   },
+   {
+    "name": "error",
+    "description": "failure, no body",
+    "hex": "00000010800000070000001300000049"
+   }
+  ]
+ },
+ {
+  "command": "SUBMIT_SM",
+  "items": [
+   {
+    "name": "minimal",
+    "description": "empty addresses and empty short_message (sm_length = 0)",
+    "hex": "000000210000000400000000000000010000000000000000000000000000000000"
+   },
+   {
+    "name": "gsm-text",
+    "description": "plain GSM text, delivery receipt requested",
+    "hex": "0000004300000004000000000000000200010137393030313233343536370001013739303037363534333231000000000000010000000c48656c6c6f2c20776f726c64"
+   },
+   {
+    "name": "max-length-strings",
+    "description": "source/destination addresses at their maximum length",
+    "hex": "0000004d000000040000000000000003434d5400010173737373737373737373737373737373737373730001016464646464646464646464646464646464646464000000000000000000000178"
+   },
+   {
+    "name": "ucs2",
+    "description": "UCS2 (data_coding 8) Cyrillic text",
+    "hex": "0000004d000000040000000000000004000101373930303132333435363700010137393030373635343332310000000000000000080016041f04400438043204350442002c0020043c04380440"
+   },
+   {
+    "name": "latin1-binary",
+    "description": "Latin-1 text containing a NUL and a 0xFF byte inside short_message",
+    "hex": "0000003a000000040000000000000005000101373930303132333435363700010137393030373635343332310000000000000000030003e900ff"
+   },
+   {
+    "name": "8bit-binary",
+    "description": "140 bytes of binary data, every byte value below 140 (including 0)",
+    "hex": "000000c300000004000000000000000600010137393030313233343536370001013739303037363534333231000000000000000002008c000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b"
+   },
+   {
+    "name": "max-short-message",
+    "description": "short_message of 254 bytes, the largest length the specification allows",
+    "hex": "000001350000000400000000000000070001013739303031323334353637000101373930303736353433323100000000000000000200feaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   {
+    "name": "udh-8bit-concat",
+    "description": "UDHI set, UDH with an 8-bit concatenation reference",
+    "hex": "0000004300000004000000000000000800010137393030313233343536370001013739303037363534333231004000000000000000000c0500032a0301706172742031"
+   },
+   {
+    "name": "udh-16bit-concat-ucs2",
+    "description": "UDHI set, UDH with a 16-bit concatenation reference, UCS2 body",
+    "hex": "0000004c000000040000000000000009000101373930303132333435363700010137393030373635343332310040000000000000080015060804012c02020427043004410442044c00200032"
+   },
+   {
+    "name": "gsm-extension-table",
+    "description": "GSM 03.38 escape sequences: [ ] and the euro sign",
+    "hex": "0000004200000004000000000000000a00010137393030313233343536370001013739303037363534333231000000000000000000000b546573741b3c321b3e1b65"
+   },
+   {
+    "name": "gsm-message-class",
+    "description": "data_coding 0xF0 group: GSM message class 1",
+    "hex": "0000003c00000004000000000000000b000101373930303132333435363700010137393030373635343332310000000000000000f10005666c617368"
+   },
+   {
+    "name": "priority-and-store-forward",
+    "description": "non-default priority, protocol_id, store-and-forward mode, replace flag, sm_default_msg_id",
+    "hex": "0000003800000004000000000000000c0001013739303031323334353637000101373930303736353433323100037f030000000100050170"
+   },
+   {
+    "name": "registered-delivery-flags",
+    "description": "receipt on failure + SME delivery ack + intermediate notification",
+    "hex": "0000003800000004000000000000000d00010137393030313233343536370001013739303037363534333231000000000000160000000172"
+   },
+   {
+    "name": "absolute-times",
+    "description": "schedule_delivery_time and validity_period as 16-character absolute times",
+    "hex": "0000005800000004000000000000001400010137393030313233343536370001013739303037363534333231000000003139303330383030343132323030302b003139303330383030343132323030302b00000000000174"
+   },
+   {
+    "name": "relative-time",
+    "description": "validity_period as a relative time (ends with R)",
+    "hex": "000000480000000400000000000000150001013739303031323334353637000101373930303736353433323100000000003030303030313032303330343030305200000000000174"
+   },
+   {
+    "name": "tlv-user-message-reference",
+    "description": "one TLV after the body: user_message_reference (2 byte integer)",
+    "hex": "0000003e00000004000000000000001e00010137393030313233343536370001013739303037363534333231000000000000000000000161020400021234"
+   },
+   {
+    "name": "tlv-sar-concat",
+    "description": "sar_* TLVs (concatenation without UDH)",
+    "hex": "0000004800000004000000000000001f00010137393030313233343536370001013739303037363534333231000000000000000000000161020c0002beef020e000103020f000102"
+   },
+   {
+    "name": "tlv-ports",
+    "description": "WAP push ports as TLVs",
+    "hex": "0000004400000004000000000000002000010137393030313233343536370001013739303037363534333231000000000000000000000161020a00020b84020b000223f0"
+   },
+   {
+    "name": "tlv-message-payload-only",
+    "description": "sm_length = 0 and the text is carried by the message_payload TLV",
+    "hex": "000000470000000400000000000000210001013739303031323334353637000101373930303736353433323100000000000000000000000424000c7061796c6f6164206f6e6c79"
+   },
+   {
+    "name": "tlv-message-payload-long",
+    "description": "message_payload longer than 255 bytes (TLV length does not fit in one byte)",
+    "hex": "00000423000000040000000000000022000101373930303132333435363700010137393030373635343332310000000000000000020000042403e8000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6"
+   },
+   {
+    "name": "tlv-several",
+    "description": "five different TLVs one after another",
+    "hex": "000000590000000400000000000000230001013739303031323334353637000101373930303736353433323100000000000000000000016102040002000100190001010201000101038100080100003132333435020d000101"
+   },
+   {
+    "name": "tlv-vendor-unknown",
+    "description": "a vendor specific TLV (tag 0x1403) and a zero-length TLV (tag 0x1400) after the body",
+    "hex": "00000043000000040000000000000024000101373930303132333435363700010137393030373635343332310000000000000000000001611403000301020314000000"
+   },
+   {
+    "name": "tlv-unknown-between-known",
+    "description": "known TLV followed by an unknown one",
+    "hex": "0000004d000000040000000000000025000101373930303132333435363700010137393030373635343332310000000000000000000001610204000200071500000b76656e646f722d64617461"
+   },
+   {
+    "name": "flags-all-set",
+    "description": "store and forward, reply path; receipt for failures, both acks, intermediate notification",
+    "hex": "000000370000000400000000000000c3000612373930303132333435363700030a37393030373635343332310083000000001e00000000"
+   },
+   {
+    "name": "gsm7-packed-hello",
+    "description": "ten characters in nine octets",
+    "hex": "000000400000000400000000000000c8000101373930303132333435363700010137393030373635343332310000000000000000000009e8329bfd4697d9ec37"
+   },
+   {
+    "name": "gsm7-packed-seven-characters",
+    "description": "7 octets hold 8 septets: the spare seven bits are not an eighth character",
+    "hex": "0000003e0000000400000000000000c900010137393030313233343536370001013739303037363534333231000000000000000000000731d98c56b3dd00"
+   },
+   {
+    "name": "gsm7-packed-eight-characters",
+    "description": "8 characters in exactly 7 octets",
+    "hex": "0000003e0000000400000000000000ca00010137393030313233343536370001013739303037363534333231000000000000000000000731d98c56b3dd70"
+   },
+   {
+    "name": "gsm7-packed-national-and-extension",
+    "description": "national characters and the extension table (escape plus code)",
+    "hex": "000000510000000400000000000000cb00010137393030313233343536370001013739303037363534333231000000000000000000001a50797a5cd6816aa04d19b4e1b9cbf48d0fd40741407e45d94d06"
+   },
+   {
+    "name": "gsm7-packed-message-payload",
+    "description": "message_payload is read like short_message",
+    "hex": "000001760000000400000000000000ce0001013739303031323334353637000101373930303736353433323100000000000000000000000424013b6110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d3416110fbed3e83e8653c1d1406b1dfee33885ec6d341"
+   },
+   {
+    "name": "gsm7-packed-at-sign-inside",
+    "description": "the zero septet is a character, not a terminator",
+    "hex": "0000003c0000000400000000000000cf0001013739303031323334353637000101373930303736353433323100000000000000000000056180183006"
+   },
+   {
+    "name": "gsm7-packed-does-not-touch-ucs2",
+    "description": "the option is for GSM 03.38 only: UCS2 stays UCS2",
+    "hex": "000000430000000400000000000000d000010137393030313233343536370001013739303037363534333231000000000000000008000c041f04400438043204350442"
+   },
+   {
+    "name": "submit_sm-short-message-truncated",
+    "description": "sm_length is 10 but only 4 bytes of the message are present",
+    "hex": "0000003b00000004000000000000006400010137393030313233343536370001013739303037363534333231000000000000000000000a30313233"
+   },
+   {
+    "name": "submit_sm-missing-nul-in-source-addr",
+    "description": "the NUL after source_addr is missing and the PDU ends inside a string",
+    "hex": "000000180000000400000000000000650001013739303031"
+   },
+   {
+    "name": "source-addr-too-long",
+    "description": "source_addr has 25 characters, the maximum is 20",
+    "hex": "000000480000000400000000000000700001013737373737373737373737373737373737373737373737373700010137393030373635343332310000000000000000000003616263"
+   },
+   {
+    "name": "tlv-flag",
+    "description": "alert_on_message_delivery is a flag: a TLV with a zero length value",
+    "hex": "0000003c00000004000000000000007f00010137393030313233343536370001013739303037363534333231000000000000000000000161130c0000"
+   },
+   {
+    "name": "times-with-offsets",
+    "description": "schedule time 2 hours ahead of UTC, validity period 5:30 behind UTC with tenths of a second",
+    "hex": "0000005800000004000000000000008c00010137393030313233343536370001013739303037363534333231000000003139303330383031303030303030382b003139303330383232303030303332322d00000000000174"
+   },
+   {
+    "name": "times-year-pivot",
+    "description": "two digit years 68 and 69: 2068 and 1969",
+    "hex": "0000005800000004000000000000008d00010137393030313233343536370001013739303037363534333231000000003638313233313233353935393030302b003639303130313030303030303030302b00000000000174"
+   },
+   {
+    "name": "times-leap-day",
+    "description": "29 February 2024",
+    "hex": "0000004800000004000000000000008e0001013739303031323334353637000101373930303736353433323100000000003234303232393132303030303030302b00000000000174"
+   },
+   {
+    "name": "validity-period-month-13",
+    "description": "validity_period is not an SMPP time: month 13",
+    "hex": "000000480000000400000000000000960001013739303031323334353637000101373930303736353433323100000000003139313330383030343132323030302b00000000000174"
+   },
+   {
+    "name": "validity-period-february-30",
+    "description": "validity_period is not an SMPP time: 30 February",
+    "hex": "000000480000000400000000000000960001013739303031323334353637000101373930303736353433323100000000003139303233303030343132323030302b00000000000174"
+   },
+   {
+    "name": "validity-period-hour-24",
+    "description": "validity_period is not an SMPP time: hour 24",
+    "hex": "000000480000000400000000000000960001013739303031323334353637000101373930303736353433323100000000003139303330383234343132323030302b00000000000174"
+   },
+   {
+    "name": "validity-period-offset-49",
+    "description": "validity_period is not an SMPP time: 49 quarter hours of UTC offset, the maximum is 48",
+    "hex": "000000480000000400000000000000960001013739303031323334353637000101373930303736353433323100000000003139303330383030343132323034392b00000000000174"
+   },
+   {
+    "name": "validity-period-bad-indicator",
+    "description": "validity_period is not an SMPP time: the last character is neither +, - nor R",
+    "hex": "000000480000000400000000000000960001013739303031323334353637000101373930303736353433323100000000003139303330383030343132323030305800000000000174"
+   },
+   {
+    "name": "validity-period-letter-in-digits",
+    "description": "validity_period is not an SMPP time: a letter inside the digits",
+    "hex": "0000004800000004000000000000009600010137393030313233343536370001013739303037363534333231000000000031394f3330383030343132323030302b00000000000174"
+   },
+   {
+    "name": "validity-period-only-12-digits",
+    "description": "validity_period is not an SMPP time: only YYMMDDhhmmss, no tenths, offset or indicator",
+    "hex": "0000004400000004000000000000009600010137393030313233343536370001013739303037363534333231000000000031393033303830303431323200000000000174"
+   },
+   {
+    "name": "validity-period-relative-with-tenths",
+    "description": "validity_period is not an SMPP time: a relative time must end in 000R",
+    "hex": "000000480000000400000000000000960001013739303031323334353637000101373930303736353433323100000000003030303030313030303030303530305200000000000174"
+   },
+   {
+    "name": "text-gsm7-all-characters",
+    "description": "data_coding 0x00",
+    "hex": "000000980000000400000000000000a000010137393030313233343536370001013739303037363534333231000000000000000000006154657374201b3c321b3e201b651b141b281b291b2f1b3d1b4020000102030405060708090a0b0c0d0e0f101112131415161718191a1c1d1e1f202122232425262728292a2b2c2d2e2f30393a3b3c3d3e3f40415a5b5c5d5e5f60617a7b7c7d7e7f"
+   },
+   {
+    "name": "text-ascii",
+    "description": "data_coding 0x01",
+    "hex": "000000470000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000010010706c61696e2041534349492074657874"
+   },
+   {
+    "name": "text-ascii-with-a-high-byte",
+    "description": "data_coding 0x01",
+    "hex": "0000003b0000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000010004636166e9"
+   },
+   {
+    "name": "text-latin1",
+    "description": "data_coding 0x03",
+    "hex": "000000470000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000030010436166e920dc6eef636f646520ff20bf"
+   },
+   {
+    "name": "text-ucs2-cyrillic-and-emoji",
+    "description": "data_coding 0x08",
+    "hex": "000000550000000400000000000000a000010137393030313233343536370001013739303037363534333231000000000000000008001e041f04400438043204350442002c0020043c043804400020d83dde000021"
+   },
+   {
+    "name": "text-ucs2-odd-length",
+    "description": "data_coding 0x08",
+    "hex": "0000003a0000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000080003041f04"
+   },
+   {
+    "name": "text-cyrillic-iso-8859-5",
+    "description": "data_coding 0x06",
+    "hex": "000000420000000400000000000000a000010137393030313233343536370001013739303037363534333231000000000000000006000bbfe0d8d2d5e22c20dcd8e0"
+   },
+   {
+    "name": "text-hebrew-iso-8859-8",
+    "description": "data_coding 0x07",
+    "hex": "0000003b0000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000070004f9ece5ed"
+   },
+   {
+    "name": "text-iso-2022-jp",
+    "description": "data_coding 0x0a",
+    "hex": "000000470000000400000000000000a00001013739303031323334353637000101373930303736353433323100000000000000000a00101b244224332473244b2441244f1b2842"
+   },
+   {
+    "name": "text-ks-c-5601",
+    "description": "data_coding 0x0e",
+    "hex": "000000410000000400000000000000a00001013739303031323334353637000101373930303736353433323100000000000000000e000abec8b3e7c7cfbcbcbfe4"
+   },
+   {
+    "name": "text-jis-not-decoded",
+    "description": "data_coding 0x05",
+    "hex": "000000390000000400000000000000a000010137393030313233343536370001013739303037363534333231000000000000000005000282a0"
+   },
+   {
+    "name": "text-pictogram-not-decoded",
+    "description": "data_coding 0x09",
+    "hex": "000000390000000400000000000000a00001013739303031323334353637000101373930303736353433323100000000000000000900020102"
+   },
+   {
+    "name": "text-binary-0x02",
+    "description": "data_coding 0x02",
+    "hex": "0000004b0000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000020014c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadb"
+   },
+   {
+    "name": "text-binary-0x04",
+    "description": "data_coding 0x04",
+    "hex": "0000003b0000000400000000000000a000010137393030313233343536370001013739303037363534333231000000000000000004000400ff00ff"
+   },
+   {
+    "name": "text-reserved-0x0b",
+    "description": "data_coding 0x0b",
+    "hex": "0000003a0000000400000000000000a00001013739303031323334353637000101373930303736353433323100000000000000000b0003616263"
+   },
+   {
+    "name": "text-reserved-0x55",
+    "description": "data_coding 0x55",
+    "hex": "0000003a0000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000550003616263"
+   },
+   {
+    "name": "text-general-gsm7-class1",
+    "description": "data_coding 0x11",
+    "hex": "000000400000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000110009636c617373206f6e65"
+   },
+   {
+    "name": "text-general-ucs2-class0",
+    "description": "data_coding 0x18",
+    "hex": "000000410000000400000000000000a000010137393030313233343536370001013739303037363534333231000000000000000018000a0046006c006100730068"
+   },
+   {
+    "name": "text-general-binary-class3",
+    "description": "data_coding 0x17",
+    "hex": "0000003a0000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000170003010203"
+   },
+   {
+    "name": "text-general-compressed",
+    "description": "data_coding 0x20",
+    "hex": "0000003a0000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000200003010203"
+   },
+   {
+    "name": "text-general-reserved-alphabet",
+    "description": "data_coding 0x1c",
+    "hex": "0000003a0000000400000000000000a00001013739303031323334353637000101373930303736353433323100000000000000001c0003616263"
+   },
+   {
+    "name": "text-mwi-discard-gsm7",
+    "description": "data_coding 0xc0",
+    "hex": "000000410000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000c0000a766f696365206d61696c"
+   },
+   {
+    "name": "text-mwi-store-gsm7",
+    "description": "data_coding 0xd8",
+    "hex": "000000410000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000d8000a766f696365206d61696c"
+   },
+   {
+    "name": "text-mwi-store-ucs2",
+    "description": "data_coding 0xe8",
+    "hex": "000000410000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000e8000a043f043e044704420430"
+   },
+   {
+    "name": "text-group-f0-gsm7-class0",
+    "description": "data_coding 0xf0",
+    "hex": "000000400000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000f00009666c61736820736d73"
+   },
+   {
+    "name": "text-group-f1-gsm7-class1",
+    "description": "data_coding 0xf1",
+    "hex": "000000410000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000f1000a6d65206d657373616765"
+   },
+   {
+    "name": "text-group-f5-binary-class1",
+    "description": "data_coding 0xf5",
+    "hex": "0000003e0000000400000000000000a0000101373930303132333435363700010137393030373635343332310000000000000000f500070b05040b8423f0"
+   },
+   {
+    "name": "text-message-payload-ucs2",
+    "description": "message_payload is decoded like short_message",
+    "hex": "0000005d0000000400000000000000a3000101373930303132333435363700010137393030373635343332310000000000000000080000042400220414043b0438043d043d043e043500200441043e043e043104490435043d04380435"
+   },
+   {
+    "name": "text-message-payload-with-udh",
+    "description": "UDHI also applies to message_payload",
+    "hex": "0000004b0000000400000000000000a4000101373930303132333435363700010137393030373635343332310040000000000000080000042400100500032a03010427043004410442044c"
+   },
+   {
+    "name": "udh-ports-16bit",
+    "description": "UDH udh-ports-16bit",
+    "hex": "000000410000000400000000000000aa00010137393030313233343536370001013739303037363534333231004000000000000000000a0605040b8423f001062a"
+   },
+   {
+    "name": "udh-ports-8bit",
+    "description": "UDH udh-ports-8bit",
+    "hex": "000000410000000400000000000000aa00010137393030313233343536370001013739303037363534333231004000000000000000000a0404021020706f727473"
+   },
+   {
+    "name": "udh-concat-and-ports",
+    "description": "UDH udh-concat-and-ports",
+    "hex": "0000004e0000000400000000000000aa0001013739303031323334353637000101373930303736353433323100400000000000000000170b00032a040205040b8423f07365636f6e642070617274"
+   },
+   {
+    "name": "udh-unknown-elements",
+    "description": "UDH udh-unknown-elements",
+    "hex": "000000560000000400000000000000aa00010137393030313233343536370001013739303037363534333231004000000000000000001f07240101700201026e6174696f6e616c206c616e6775616765207368696674"
+   },
+   {
+    "name": "udh-only",
+    "description": "UDH udh-only",
+    "hex": "0000003d0000000400000000000000aa0001013739303031323334353637000101373930303736353433323100400000000000000000060500032a0301"
+   },
+   {
+    "name": "udh-concat-wrong-length",
+    "description": "UDH udh-concat-wrong-length",
+    "hex": "000000560000000400000000000000aa00010137393030313233343536370001013739303037363534333231004000000000000000001f0400022a036b65707420617320616e20756e6b6e6f776e20656c656d656e74"
+   },
+   {
+    "name": "udh-gsm-extension-table",
+    "description": "UDH followed by GSM text with escape sequences",
+    "hex": "000000500000000400000000000000ab0001013739303031323334353637000101373930303736353433323100400000000000000000190500032a030150726963653a2035201b65201b3c6e65741b3e"
+   },
+   {
+    "name": "udh-longer-than-message",
+    "description": "UDHL says 33 octets, the message has 3",
+    "hex": "0000003a0000000400000000000000ad000101373930303132333435363700010137393030373635343332310040000000000000000003200003"
+   },
+   {
+    "name": "udh-element-overflows",
+    "description": "the concatenation element claims 9 octets, the header has 3 left",
+    "hex": "000000410000000400000000000000ae00010137393030313233343536370001013739303037363534333231004000000000000000000a0500092a030174657874"
+   },
+   {
+    "name": "udh-payload-too-short",
+    "description": "UDHL longer than message_payload",
+    "hex": "0000003d0000000400000000000000b0000101373930303132333435363700010137393030373635343332310040000000000000000000042400023000"
+   }
+  ]
+ },
+ {
+  "command": "SUBMIT_SM_RESP",
+  "items": [
+   {
+    "name": "ok",
+    "description": "message id returned by the SMSC",
+    "hex": "000000218000000400000000000000323031323334353637383941424344454600"
+   },
+   {
+    "name": "empty-message-id",
+    "description": "empty message id (lone NUL)",
+    "hex": "0000001180000004000000000000003300"
+   },
+   {
+    "name": "max-length-message-id",
+    "description": "message id of 64 characters",
+    "hex": "000000518000000400000000000000346d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d00"
+   },
+   {
+    "name": "error-no-body",
+    "description": "message queue full: header only",
+    "hex": "00000010800000040000001400000035"
+   },
+   {
+    "name": "error-throttled",
+    "description": "throttled: header only",
+    "hex": "00000010800000040000005800000036"
+   },
+   {
+    "name": "submit_sm_resp-no-nul",
+    "description": "message_id has no terminating NUL",
+    "hex": "00000016800000040000000000000067616263646566"
+   },
+   {
+    "name": "message-id-too-long",
+    "description": "message_id has 70 characters, the maximum is 64",
+    "hex": "000000578000000400000000000000716d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d00"
+   }
+  ]
+ },
+ {
+  "command": "UNBIND",
+  "items": [
+   {
+    "name": "seq-1",
+    "description": "smallest sequence number",
+    "hex": "00000010000000060000000000000001"
+   },
+   {
+    "name": "seq-max",
+    "description": "largest sequence number allowed by the specification",
+    "hex": "0000001000000006000000007fffffff"
+   }
+  ]
+ },
+ {
+  "command": "UNBIND_RESP",
+  "items": [
+   {
+    "name": "ok",
+    "description": "successful response",
+    "hex": "00000010800000060000000000000007"
+   },
+   {
+    "name": "error",
+    "description": "response with an error status",
+    "hex": "00000010800000060000000800000008"
+   }
+  ]
+ }
+]
