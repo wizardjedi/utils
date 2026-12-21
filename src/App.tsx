@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router-dom";
 import Menu from "./components/Menu";
 import SmppDecoderPage from "./pages/SmppDecoderPage";
 import * as ROUTES from "./routes";
@@ -20,6 +20,7 @@ const App = () => (
                                     <Route path={ROUTES.PATH_HOME} element={<HomePage />} />
                                     <Route path={ROUTES.PATH_HEX_DUMP + "/*"} element={<HexDumpPage />} />
                                     <Route path={ROUTES.PATH_SMPP_DECODE + "/*"} element={<SmppDecoderPage />} />
+                                    <Route path={ROUTES.PATH_ENCODING} element={<Navigate to={ROUTES.PATH_ENCODING_GSM} replace />} />
                                     <Route path={ROUTES.PATH_ENCODING + "/:encodingName"} element={<EncodingsPage />} />
                                     <Route path="/test/hexdump" element={<TestHexDumpPage />} />
                                 </Routes>
