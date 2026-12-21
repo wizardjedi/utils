@@ -1,119 +1,40 @@
-import { Fragment, useEffect, useState, type ChangeEvent, type ReactNode } from "react";
-import { SmppDecoder, fromHex, toHex, type DissectingResult } from "js-smpp";
-import SimpleHexDump from "../HexDump/SimpleHexDump";
-import { parseHexDump, type HexError } from "../Utils";
+import { useState, type ChangeEvent } from "react";
+import { FieldsTable, LooseIssues } from "../components/smpp/FieldsTable";
+import { InputFormats } from "../components/smpp/InputFormats";
+import { HexView } from "../components/smpp/HexView";
+import { issueSummary } from "../smpp/decode";
+import { useExamples } from "../smpp/examples";
+import { useDecoder, type CopyKind } from "../smpp/useDecoder";
 
-interface Decoded {
-    value: string;
-    buffer: Uint8Array | null;
-    result: DissectingResult | null;
-}
-
-interface ExampleGroup {
-    command: string;
-    items: { name: string; description: string; hex: string }[];
-}
-
-const LAST_COLOR_GROUP = 20;
-
-const HEX_ERROR_MESSAGES: Record<HexError, string> = {
-    "invalid-characters": "Дамп содержит невалидные символы: допустимы только цифры 0-9, буквы A-F и пробельные символы",
-    "odd-length": "Неверная длина: число hex-цифр должно быть чётным (каждый байт — две цифры)",
-};
-
-/** Decodes a valid hex dump; the caller has checked it with parseHexDump. */
-function doDecode(hex: string, bodyOnly: boolean): Decoded | null {
-    const buffer = fromHex(hex);
-
-    if (buffer === null) {
-        return null;
-    }
-
-    try {
-        return { value: hex, buffer, result: new SmppDecoder().decode(buffer, bodyOnly, "SUBMIT_SM") };
-    } catch {
-        return { value: hex, buffer: null, result: null };
-    }
-}
-
-function renderFieldValue(value: unknown): ReactNode {
-    if (typeof value === "object" && value !== null) {
-        return Object.entries(value).map(([key, item]) => (
-            <Fragment key={key}>
-                <dt>{key}</dt>
-                <dd>{String(item)}</dd>
-            </Fragment>
-        ));
-    }
-
-    return String(value);
-}
+const COPY_BUTTONS: [CopyKind, string][] = [
+    ["json", "JSON"],
+    ["table", "Таблица"],
+    ["hex", "Hex"],
+];
 
 const SmppDecoderPage = () => {
-    const [text, setText] = useState(() => window.location.hash.substring(1));
-    const [bodyOnly, setBodyOnly] = useState(false);
-    const [decoded, setDecoded] = useState<Decoded | null>(() => {
-        const { hex, error } = parseHexDump(text);
+    const decoder = useDecoder();
+    const examples = useExamples();
+    const [active, setActive] = useState<number | null>(null);
+    const { decoded, parsed } = decoder;
 
-        return error === null && hex ? doDecode(hex, false) : null;
-    });
-    const [dissectingFieldsColors, setDissectingFieldsColors] = useState(false);
-    const [examples, setExamples] = useState<ExampleGroup[]>([]);
+    const issues = decoded?.issues ?? [];
+    const errors = issues.filter((i) => i.severity === "error").length;
+    const warnings = issues.filter((i) => i.severity === "warning").length;
 
-    // the examples are about 60 KB, load them only for this page
-    useEffect(() => {
-        void import("../examples.json").then((module) => setExamples(module.default));
-    }, []);
-
-    const update = (nextText: string, nextBodyOnly: boolean) => {
-        setText(nextText);
-        setBodyOnly(nextBodyOnly);
-
-        const { hex, error } = parseHexDump(nextText);
-
-        // an invalid dump is reported under the textarea, the last decoded packet stays
-        if (error !== null) {
-            return;
-        }
-
-        const next = doDecode(hex, nextBodyOnly);
-
-        if (next === null) {
-            return;
-        }
-
-        if (next.buffer !== null) {
-            window.location.hash = toHex(next.buffer);
-        }
-
-        setDecoded(next);
-    };
-
-    const onChange = (event: ChangeEvent<HTMLTextAreaElement>) => update(event.target.value, bodyOnly);
-
-    const onExampleSelect = (event: ChangeEvent<HTMLSelectElement>) => {
+    const onExample = (event: ChangeEvent<HTMLSelectElement>) => {
         // examples are whole PDUs, so the header is decoded
         if (event.target.value) {
-            update(event.target.value, false);
+            decoder.setText(event.target.value);
+            decoder.setMode("auto");
         }
-    };
-
-    const hexError = parseHexDump(text).error;
-    const result = decoded?.result ?? null;
-    let currentGroup = 0;
-
-    const nextGroup = () => {
-        currentGroup = currentGroup >= LAST_COLOR_GROUP ? 1 : currentGroup + 1;
-
-        return currentGroup;
     };
 
     return (
         <div>
-            <h1>PDU Hex dump</h1>
-            <div className="mb-2">
-                <select className="form-select" value="" onChange={onExampleSelect} aria-label="Примеры пакетов">
-                    <option value="">Примеры пакетов…</option>
+            <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <select className="form-select form-select-sm w-auto" value="" onChange={onExample} aria-label="Пример пакета">
+                    <option value="">Пример…</option>
                     {examples.map(({ command, items }) => (
                         <optgroup key={command} label={command}>
                             {items.map(({ name, description, hex }) => (
@@ -124,103 +45,91 @@ const SmppDecoderPage = () => {
                         </optgroup>
                     ))}
                 </select>
-            </div>
-            <textarea
-                className={"form-control" + (hexError ? " is-invalid" : "")}
-                rows={8}
-                placeholder="Введите HEX-dump SMPP PDU"
-                value={text}
-                onChange={onChange}
-                aria-invalid={hexError !== null}
-                aria-describedby="hex-dump-error"
-            />
-            {hexError && (
-                <div id="hex-dump-error" className="invalid-feedback">
-                    {HEX_ERROR_MESSAGES[hexError]}
-                </div>
-            )}
-            <div>
-                <label>
-                    <input
-                        type="checkbox"
-                        checked={bodyOnly}
-                        onChange={(e) => update(text, e.target.checked)}
-                    />
-                    PDU без заголовка (только тело, команда SUBMIT_SM)
-                </label>
-            </div>
-            <div>
-                <a href={window.location.href}>Link to this page</a>
-            </div>
-            {decoded?.buffer && result && (
-                <>
-                    <h1>Hex dump representation</h1>
-                    <SimpleHexDump hexdump={decoded.buffer} groups={result.data} />
-                </>
-            )}
-
-            <h1>Decoded data</h1>
-            <label>
-                <input
-                    type="checkbox"
-                    checked={dissectingFieldsColors}
-                    onChange={(e) => setDissectingFieldsColors(e.target.checked)}
-                />
-                Добавить цветовое разделение полей
-            </label>
-            {result && (
-                <>
-                    <ol>
-                        {result.notifications.getAll().map(({ body, offset }, index) => (
-                            <li key={index}>
-                                {body} at offset:{offset}
-                            </li>
+                <select
+                    className="form-select form-select-sm w-auto"
+                    value={decoder.mode}
+                    onChange={(e) => decoder.setMode(e.target.value)}
+                    aria-label="Режим разбора"
+                >
+                    <option value="auto">Автоматически по заголовку</option>
+                    <optgroup label="Без заголовка">
+                        {examples.map(({ command }) => (
+                            <option key={command} value={command}>
+                                {command}
+                            </option>
                         ))}
-                    </ol>
-                    <table className="table table-stripped table-sm">
-                        <thead>
-                            <tr>
-                                <th title="Validation">Val</th>
-                                <th title="Field name and specification reference">Field</th>
-                                <th title="Hex dump representation">Hex</th>
-                                <th title="Interpreted value">Value</th>
-                                <th title="Comment">Comment</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {result.data.map((field) => (
-                                <tr
-                                    key={field.name}
-                                    className={dissectingFieldsColors ? "color-group" + nextGroup() : ""}
-                                >
-                                    <td>
-                                        <span className="text-xs">no</span>
-                                    </td>
-                                    <td>
-                                        <div>{field.name}</div>
-                                        {field.specRef && (
-                                            <div>
-                                                <small>
-                                                    ref: <span>{field.specRef}</span>
-                                                </small>
-                                            </div>
-                                        )}
-                                        <small>Offset: {field.offset}</small>&nbsp;
-                                        <small>Length: {field.length}</small>
-                                    </td>
-                                    <td>
-                                        <SimpleHexDump
-                                            hexdump={field.buffer}
-                                            showOffset={false}
-                                            showCharacters={false}
-                                        />
-                                    </td>
-                                    <td>{renderFieldValue(field.value.interpreted)}</td>
-                                    <td></td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                    </optgroup>
+                </select>
+                <div className="form-check form-switch mb-0">
+                    <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id="smpp-packed"
+                        checked={decoder.packed}
+                        onChange={(e) => decoder.setPacked(e.target.checked)}
+                    />
+                    <label className="form-check-label small" htmlFor="smpp-packed">
+                        GSM7 упакован
+                    </label>
+                </div>
+                <div className="form-check form-switch mb-0">
+                    <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id="smpp-colors"
+                        checked={decoder.colors}
+                        onChange={(e) => decoder.setColors(e.target.checked)}
+                    />
+                    <label className="form-check-label small" htmlFor="smpp-colors">
+                        Цвета полей
+                    </label>
+                </div>
+                <div className="ms-auto btn-group btn-group-sm" role="group" aria-label="Копировать результат">
+                    {COPY_BUTTONS.map(([kind, title]) => (
+                        <button
+                            key={kind}
+                            type="button"
+                            className="btn btn-outline-secondary"
+                            disabled={!decoded}
+                            onClick={() => decoder.copy(kind)}
+                        >
+                            {decoder.copied === kind ? "✔" : title}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            <textarea
+                className={"form-control font-monospace" + (parsed.error ? " is-invalid" : "")}
+                rows={3}
+                placeholder="Вставьте hex-дамп PDU: чистый hex, 0x.., Wireshark, tcpdump -X"
+                value={decoder.text}
+                onChange={(e) => decoder.setText(e.target.value)}
+                aria-invalid={parsed.error !== null}
+                aria-describedby="smpp-input-hint"
+            />
+            <div id="smpp-input-hint">
+                {parsed.error ? (
+                    <div className="invalid-feedback d-block">{parsed.error}</div>
+                ) : (
+                    parsed.format && <div className="form-text">Распознано как: {parsed.format}</div>
+                )}
+            </div>
+            <InputFormats onPick={decoder.setText} />
+
+            {decoded && (
+                <>
+                    <div className="d-flex align-items-center gap-3 mt-3 mb-2">
+                        <span className={"badge " + (errors ? "text-bg-danger" : warnings ? "text-bg-warning" : "text-bg-success")}>
+                            {issueSummary(errors, warnings)}
+                        </span>
+                        <span className="text-muted small">{decoded.bytes.length} байт</span>
+                    </div>
+                    <LooseIssues decoded={decoded} />
+                    <div className="border rounded p-2 mb-3 overflow-auto">
+                        <HexView bytes={decoded.bytes} fields={decoded.result?.data} colors={decoder.colors} active={active} onActive={setActive} />
+                    </div>
+                    <FieldsTable decoded={decoded} colors={decoder.colors} active={active} onActive={setActive} />
                 </>
             )}
         </div>

@@ -33,22 +33,6 @@ export const intArrayToString = (intArray: number[]): string =>
 export const cleanupHex = (hexString: string | null | undefined): string =>
     (hexString ?? "").replace(/[^0-9a-fA-F]/g, "");
 
-export type HexError = "invalid-characters" | "odd-length";
-
-/**
- * Splits a hex dump typed by a person into the hex digits and the reason why it is not a dump.
- * Whitespace between the digits is allowed and dropped, anything else that is not a hex digit is not.
- */
-export const parseHexDump = (raw: string): { hex: string; error: HexError | null } => {
-    const hex = raw.replace(/\s+/g, "");
-
-    if (/[^0-9a-fA-F]/.test(hex)) {
-        return { hex, error: "invalid-characters" };
-    }
-
-    return { hex, error: hex.length % 2 !== 0 ? "odd-length" : null };
-};
-
 export const GSM0338 = {
     basicSet: "@£$¥èéùìòÇ\rØø\nÅåΔ_ΦΓΛΩΠΨΣΘΞ@ÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà",
     extendedSet: "|^€{}[~]\\",

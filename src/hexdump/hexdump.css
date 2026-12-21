@@ -1,0 +1,8 @@
+.hexdump-pre { margin: 0; padding: 10px 14px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; line-height: 1.5; overflow: auto; tab-size: 4; }
+.hexdump-code { background: #fdfdfe; }
+.hl-comment { color: #6a737d; font-style: italic; }
+.hl-string { color: #0a7d32; }
+.hl-number { color: #b5530a; }
+.hl-keyword { color: #c2185b; font-weight: 600; }
+.hl-type { color: #1565c0; }
+.hl-variable { color: #6f42c1; }
