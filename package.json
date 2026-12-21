@@ -11,6 +11,7 @@
     "start": "vite",
     "dev": "vite",
     "build": "tsc && vite build",
+    "postbuild": "cp build/index.html build/404.html",
     "preview": "vite preview",
     "typecheck": "tsc",
     "examples": "node scripts/update-examples.mjs",
