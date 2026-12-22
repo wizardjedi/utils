@@ -22,13 +22,15 @@ const DEFAULT_PLANE = "04";
 interface HashState {
     plane: string | null;
     text: string;
+    /** GSM 03.38: the dump is packed (7 bits per character). */
+    packed: boolean;
 }
 
 const readHash = (): HashState => {
     const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
 
     // ids of the planes of UCS-2 are upper case hex
-    return { plane: params.get("plane")?.toUpperCase() ?? null, text: params.get("text") ?? "" };
+    return { plane: params.get("plane")?.toUpperCase() ?? null, text: params.get("text") ?? "", packed: params.get("packed") === "1" };
 };
 
 const writeHash = (state: HashState) => {
@@ -36,6 +38,10 @@ const writeHash = (state: HashState) => {
 
     if (state.plane) {
         params.set("plane", state.plane);
+    }
+
+    if (state.packed) {
+        params.set("packed", "1");
     }
 
     if (state.text) {
@@ -62,13 +68,15 @@ const EncodingView = ({ config }: { config: EncodingPageConfig }) => {
         many ? (charset.planes.some((p) => p.id === initial.plane) ? initial.plane! : DEFAULT_PLANE) : charset.planes[0]!.id
     );
     const [text, setText] = useState(initial.text);
+    const gsm = charset.id === "gsm";
+    const [packed, setPacked] = useState(gsm && initial.packed);
     const [selected, setSelected] = useState<CellRef | null>(null);
     const [jump, setJump] = useState("");
     const [jumpError, setJumpError] = useState(false);
     const planeIndex = Math.max(0, charset.planes.findIndex((p) => p.id === planeId));
     const shown = many ? [charset.planes[planeIndex]!] : charset.planes;
 
-    useEffect(() => writeHash({ plane: many ? planeId : null, text }), [many, planeId, text]);
+    useEffect(() => writeHash({ plane: many ? planeId : null, text, packed }), [many, planeId, text, packed]);
 
     const details = useMemo(() => {
         const plane = charset.planes.find((p) => p.id === selected?.plane);
@@ -183,7 +191,14 @@ const EncodingView = ({ config }: { config: EncodingPageConfig }) => {
                 </div>
             </div>
 
-            <TextCheck charset={charset} text={text} onText={setText} onPick={onPick} />
+            <TextCheck
+                charset={charset}
+                text={text}
+                onText={setText}
+                onPick={onPick}
+                packed={packed}
+                onPacked={gsm ? setPacked : undefined}
+            />
         </div>
     );
 };
