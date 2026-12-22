@@ -1,0 +1,46 @@
+/* table of a plane: like the hex dump, the offset of the row on the left and the step of the column on top */
+.enc-table { border-collapse: separate; border-spacing: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.enc-table th { font-weight: 400; color: #868e96; font-size: 13px; text-align: center; padding: 0 4px; user-select: none; }
+.enc-rowhdr { text-align: right !important; padding-right: 8px !important; }
+/* only colour and a shadow: bold text or padding would change the width of the column and move the table */
+.enc-hdr-active { color: #000; background: #ffe066; box-shadow: 0 0 0 2px #ffe066; border-radius: 2px; }
+.enc-row-hover > .enc-td { background: rgba(255, 224, 102, .3); }
+.enc-td { padding: 0; }
+.enc-cell { display: block; width: 2.6rem; height: 2.4rem; padding: 0; border: 1px solid #dee2e6; border-radius: 4px; background: #fff; color: #212529; font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.enc-cell:hover:not(:disabled) { border-color: #868e96; }
+.enc-col-hover { background: #f1f3f5; }
+.enc-lower:not(.enc-selected) { background-color: #e7f5ff; }
+.enc-label { font-size: .62rem; color: #868e96; letter-spacing: -.02em; }
+.enc-combining { font-size: 1.15rem; }
+.enc-cell:disabled { cursor: default; border-color: #f1f3f5; color: #adb5bd; background-image: repeating-linear-gradient(135deg, #f1f3f5 0 4px, #fff 4px 8px); }
+.enc-selected { outline: 2px solid #1c7ed6; outline-offset: 0; background: #d0ebff; }
+.enc-cell:focus-visible { outline: 2px solid #1c7ed6; outline-offset: 1px; }
+
+/* card of the picked character */
+.enc-card { border: 1px solid #dee2e6; border-radius: 6px; padding: 12px; background: #f8f9fa; }
+.enc-sticky { position: sticky; top: 8px; }
+.enc-card-glyph { font-size: 4rem; line-height: 1.2; text-align: center; min-height: 5rem; overflow-wrap: anywhere; }
+.enc-card-title { text-align: center; font-size: .8rem; color: #495057; margin-bottom: 8px; }
+.enc-card-fields { margin: 0 0 10px; font-size: 13px; }
+.enc-card-fields > div { display: flex; gap: 8px; align-items: baseline; border-top: 1px solid #e9ecef; }
+.enc-card-fields dt { flex: 0 0 8.5em; font-weight: 600; color: #495057; margin: 0; }
+.enc-card-fields dd { margin: 0; min-width: 0; }
+.enc-copy { border: 0; background: none; padding: 1px 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-align: left; overflow-wrap: anywhere; cursor: copy; }
+.enc-copy:hover { background: #e9ecef; border-radius: 3px; }
+.enc-copied { color: #2fa84f; }
+
+/* the checked text: not encodable characters are red, those that need a surrogate pair yellow */
+.enc-checked { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 2.4rem; }
+.enc-char { border-radius: 2px; cursor: pointer; }
+.enc-char:hover { background: #e9ecef; }
+.enc-char-unrepresentable { color: #c92a2a; background: #ffe3e3; cursor: help; }
+.enc-char-pair { background: #fff3bf; cursor: help; }
+
+/* what java.lang.Character says: the methods that return true are marked, the others are grey */
+.enc-java { margin: 0 0 10px; font-size: 12px; }
+.enc-java-head { font-weight: 600; color: #495057; border-top: 1px solid #e9ecef; padding-top: 4px; margin-bottom: 4px; }
+.enc-java-flags { display: flex; flex-wrap: wrap; gap: 3px; }
+.enc-flag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 0 5px; border-radius: 3px; border: 1px solid transparent; }
+.enc-flag-true { background: #d3f9d8; border-color: #8ce99a; color: #2b8a3e; }
+.enc-flag-true::before { content: "✓ "; }
+.enc-flag-false { color: #adb5bd; border-color: #e9ecef; text-decoration: line-through; }
