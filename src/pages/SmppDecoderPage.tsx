@@ -4,6 +4,7 @@ import { InputFormats } from "../components/smpp/InputFormats";
 import { HexView } from "../components/smpp/HexView";
 import { issueSummary } from "../smpp/decode";
 import { useExamples } from "../smpp/examples";
+import { downloadPcap } from "../smpp/pcap";
 import { useDecoder, type CopyKind } from "../smpp/useDecoder";
 
 const COPY_BUTTONS: [CopyKind, string][] = [
@@ -96,6 +97,15 @@ const SmppDecoderPage = () => {
                             {decoder.copied === kind ? "✔" : title}
                         </button>
                     ))}
+                    <button
+                        type="button"
+                        className="btn btn-outline-secondary"
+                        disabled={!decoded}
+                        title="Скачать как PCAP (TCP 1.1.1.1:50000 → 2.2.2.2:2775)"
+                        onClick={() => decoded && downloadPcap(decoded.bytes)}
+                    >
+                        PCAP
+                    </button>
                 </div>
             </div>
 
